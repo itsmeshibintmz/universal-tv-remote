@@ -15,6 +15,8 @@ Use your Android phone to control Android TV or Google TV over your home network
 
 Tap the sliders at the top to choose Compact, Classic or Full, change the theme or edit your favourite apps. Hold the arrows or volume buttons to repeat. Tap **More** for the keyboard, touchpad and extra controls.
 
+Classic and Full show Netflix, YouTube, JioHotstar, Sony LIV, Play Store, Prime Video, YT Music and **Apps**. Tap **Apps** for more choices. Under **Edit app shortcuts**, choose up to seven favourites in order or tap **Reset shortcuts**.
+
 For quick access, add **TV Remote** to your Quick Settings or place its widget on the home screen. Both shortcuts open the remote.
 
 ## Changing inputs

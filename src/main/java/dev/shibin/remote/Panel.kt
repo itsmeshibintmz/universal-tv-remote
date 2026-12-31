@@ -26,22 +26,6 @@ import androidx.compose.ui.unit.*
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 
-private val apps = linkedMapOf(
-    "Netflix" to "netflix://",
-    "YouTube" to "https://www.youtube.com/",
-    "Prime Video" to "https://app.primevideo.com/",
-    "Disney+" to "https://www.disneyplus.com/",
-    "Tubi" to "https://tubitv.com/",
-    "JioHotstar" to "https://www.hotstar.com/in",
-    "Sony LIV" to "https://www.sonyliv.com/",
-    "ZEE5" to "https://www.zee5.com/",
-    "Sun NXT" to "https://www.sunnxt.com/",
-    "aha" to "https://www.aha.video/",
-    "ManoramaMAX" to "https://www.manoramamax.com/",
-    "Spotify" to "https://open.spotify.com/",
-    "Plex" to "https://app.plex.tv/"
-)
-
 private val LocalKeySize = compositionLocalOf { 52.dp }
 
 @Composable
@@ -154,12 +138,17 @@ internal fun RemotePanel(model: TvModel, tv: Tv?, theme: String, change: (String
         touch = enabled
         model.prefs.edit().putBoolean("touchpad", enabled).apply()
     }
-    var favorites by remember { mutableStateOf(model.prefs.getString("apps", null)?.split("|")
-        ?.filter { it in apps } ?: apps.keys.take(5)) }
+    var favorites by remember { mutableStateOf(shortcuts(model.prefs.getString(SHORTCUT_PREF, null))) }
+    fun saveFavorites(selection: List<String>) {
+        favorites = selection
+        model.prefs.edit().putString(SHORTCUT_PREF, selection.joinToString("|")).apply()
+    }
     val palette = MaterialTheme.colorScheme
     val full = layout == "Full"
     val compact = layout == "Compact"
     BoxWithConstraints {
+        val columns = if (minOf(maxWidth, 480.dp) >= 360.dp &&
+            androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.15f) 4 else 2
         val extra = minOf((maxHeight - 740.dp) / 12, (maxWidth - 340.dp) / 6).coerceIn(0.dp, 10.dp)
         val keySize = 52.dp + extra
         val padSize by animateDpAsState((if (compact) 220.dp else if (full) 162.dp else 188.dp) + extra * 3)
@@ -213,16 +202,20 @@ internal fun RemotePanel(model: TvModel, tv: Tv?, theme: String, change: (String
                     PadKey(Icons.Rounded.MoreHoriz, "More") { sheet = "More" }
                 }
                 AnimatedVisibility(!compact) {
-                    Column(verticalArrangement = Arrangement.spacedBy(extra * .65f)) {
-                        val shortcuts = if (full) favorites.take(5) + "Apps" else favorites.take(4)
-                        for (line in shortcuts.chunked(if (full) 3 else 2)) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                line.forEach { name ->
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        for (line in (favorites + "Apps").chunked(columns)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                for (name in line) {
                                     FilledTonalButton({
                                         val link = apps[name]
                                         if (link == null) sheet = "Apps" else model.open(link)
-                                    }, Modifier.weight(1f).heightIn(min = keySize - 4.dp), contentPadding = PaddingValues(4.dp)) {
-                                        Text(name, fontWeight = FontWeight.Bold)
+                                    }, Modifier.weight(1f).heightIn(min = keySize - 4.dp),
+                                        shape = RoundedCornerShape(18.dp),
+                                        contentPadding = PaddingValues(horizontal = 3.dp, vertical = 4.dp)) {
+                                        Text(name, fontWeight = FontWeight.Bold,
+                                            fontSize = if (columns == 4) 12.sp else 14.sp,
+                                            lineHeight = 15.sp,
+                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                                     }
                                 }
                             }
@@ -279,14 +272,16 @@ internal fun RemotePanel(model: TvModel, tv: Tv?, theme: String, change: (String
                     }
                     "Apps", "Shortcuts" -> {
                         val editing = sheet == "Shortcuts"
-                        if (editing) Text("Choose up to five apps in display order.")
+                        if (editing) {
+                            Text("Choose up to seven apps in display order.")
+                            TextButton({ saveFavorites(shortcuts(null)) }) { Text("Reset shortcuts") }
+                        }
                         for (line in apps.keys.chunked(2)) {
                             Strip {
                                 line.forEach { name ->
                                     if (editing) FilterChip(name in favorites, {
-                                        favorites = if (name in favorites) favorites - name else favorites + name
-                                        model.prefs.edit().putString("apps", favorites.joinToString("|")).apply()
-                                    }, { Text(name) }, enabled = name in favorites || favorites.size < 5)
+                                        saveFavorites(if (name in favorites) favorites - name else favorites + name)
+                                    }, { Text(name) }, enabled = name in favorites || favorites.size < SHORTCUT_LIMIT)
                                     else FilledTonalButton({ model.open(apps.getValue(name)); sheet = "" }) { Text(name) }
                                 }
                             }
