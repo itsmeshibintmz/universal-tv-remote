@@ -1,32 +1,75 @@
-# Universal TV Remote
+<h1 align="center">📺 Universal TV Remote</h1>
 
-Use your Android phone to control Android TV or Google TV over your home network. No account, ads or subscription.
+<p align="center">
+  Control your <strong>Android TV</strong> or <strong>Google TV</strong> from your Android phone.<br>
+  Pair once over your home network. No ads, accounts or subscriptions.
+</p>
 
-**[Download the Android APK](https://github.com/itsmeshibintmz/universal-tv-remote/releases/latest/download/Universal-TV-Remote.apk)** · [What's new](https://github.com/itsmeshibintmz/universal-tv-remote/releases)
+<p align="center">
+  <a href="https://github.com/itsmeshibintmz/universal-tv-remote/releases/latest/download/Universal-TV-Remote.apk"><img src="https://img.shields.io/badge/Download_APK-Android_7%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download APK for Android 7 or later"></a>
+  <a href="https://github.com/itsmeshibintmz/universal-tv-remote/releases/latest"><img src="https://img.shields.io/github/v/release/itsmeshibintmz/universal-tv-remote?style=for-the-badge&amp;label=Latest&amp;color=6366F1" alt="Latest release"></a>
+</p>
 
-## Get connected
+<p align="center">
+  <a href="https://github.com/itsmeshibintmz/universal-tv-remote/releases/latest/download/Universal-TV-Remote.apk"><strong>Download for Android</strong></a> ·
+  <a href="https://github.com/itsmeshibintmz/universal-tv-remote/releases">What’s new</a> ·
+  <a href="https://github.com/itsmeshibintmz/universal-tv-remote/issues">Report a problem</a>
+</p>
 
-1. Download the APK on your Android phone and open it. If prompted, allow your browser to install this app. You can turn that permission off afterwards.
-2. Turn on the TV. Connect both devices to the same home network. A wired TV works too.
-3. Open Universal TV Remote, allow local network access if asked and tap your TV.
-4. Enter the six characters shown on the TV. The app remembers your pairing.
+## 📱 Meet the remote
 
-## Make it yours
+| 🌙 Dark | ☀️ Light | 👆 Touchpad |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/dark.jpg" width="240" alt="Dark remote with directional pad, volume and streaming shortcuts"> | <img src="docs/screenshots/light.jpg" width="240" alt="Light remote with playback and channel controls"> | <img src="docs/screenshots/touchpad.jpg" width="240" alt="Circular touchpad for swiping and tapping to select"> |
 
-Tap the sliders at the top to choose Compact, Classic or Full, change the theme or edit your favourite apps. Hold the arrows or volume buttons to repeat. Tap **More** for the keyboard, touchpad and extra controls.
+Use the arrows to browse, or switch to **Touchpad** and swipe in any direction. Tap the circle to select. Hold an arrow or volume button to keep moving.
 
-Classic and Full show Netflix, YouTube, JioHotstar, Sony LIV, Play Store, Prime Video, YT Music and **Apps**. Tap **Apps** for more choices. Under **Edit app shortcuts**, choose up to seven favourites in order or tap **Reset shortcuts**.
+## 🚀 Pair your TV
 
-For quick access, add **TV Remote** to your Quick Settings or place its widget on the home screen. Both shortcuts open the remote.
+1. **Install the app on your phone.** [Download the APK](https://github.com/itsmeshibintmz/universal-tv-remote/releases/latest/download/Universal-TV-Remote.apk) and open it. If Android asks, allow your browser to install it. You can turn that permission off afterwards.
+2. **Connect both devices to the same home network.** Turn on your TV. A wired connection to the same router works too.
+3. **Choose your TV.** Open the app, allow local network access if prompted and tap your TV’s name.
+4. **Enter the six characters on your TV.** The app remembers your TV and reconnects next time.
 
-## Changing inputs
+> 💡 **Already installed?** Open the latest APK over your existing installation to keep your paired TVs and settings.
 
-Tap the button beside Power to request the TV’s own input menu. Use the arrows and OK to choose a source on the TV. Some TVs ignore this button. In that case, press Home, navigate to Inputs or Sources, and press OK.
+## 🎛️ Make it yours
 
-## TV missing?
+| 📡 Choose your TV | 🎨 Personalise | 🎬 More controls |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/choose-tv.png" width="240" alt="TV selection with the saved address hidden and a field for manual entry"> | <img src="docs/screenshots/personalise.jpg" width="240" alt="Layout, appearance, touchpad and app shortcut settings"> | <img src="docs/screenshots/more.jpg" width="240" alt="More controls including keyboard, numbers, playback and captions"> |
 
-Find the TV's IP address under **Settings → Network & Internet** and enter it on your phone. Avoid guest networks that block communication between devices. If you changed or reset the TV, tap **Forget** and pair again.
+- **🎨 Layout and theme** — Tap the sliders to choose Compact, Classic or Full. Follow your phone’s theme or pick Light, Dark or AMOLED.
+- **🍿 Favourite apps** — Classic and Full include Netflix, YouTube, JioHotstar, Sony LIV, Play Store, Prime Video and YT Music. Tap **Apps** for more, or **Edit app shortcuts** to pick your own seven.
+- **⌨️ Easier searches** — Select a text field on the TV, then tap **More → Keyboard** to type on your phone.
+- **⚡ Quick access** — Add **TV Remote** to Android Quick Settings or put the widget on your home screen.
 
-Requires Android 7 or later on the phone and a compatible Android TV Remote Service on the TV. A TV with only an IP address may not support this service. Power, volume, channel switching, typing and app shortcuts depend on your TV and installed apps.
+## 💬 Common questions
 
-Pairing information stays on your phone. Remote controls work without internet. Streaming services may need internet and a subscription.
+<details>
+<summary><strong>Will it work with my TV?</strong></summary>
+
+You’ll need an Android 7 or newer phone and a TV or streaming device running a compatible Android TV Remote Service. Power, volume, channels, typing and app shortcuts depend on your TV and installed apps.
+
+</details>
+
+<details>
+<summary><strong>Why can’t I find my TV?</strong></summary>
+
+Check that both devices are on the same network. Guest Wi-Fi can block devices from seeing each other. On your TV, look under **Settings → Network & Internet** for its IP address, then enter it on **Choose your TV**. If you reset the TV, tap **Forget** and pair again.
+
+</details>
+
+<details>
+<summary><strong>How do I switch to HDMI?</strong></summary>
+
+Tap the button beside Power to request the TV’s input menu. Use the arrows and **OK** to choose a source. If the TV ignores the button, press **Home**, navigate to **Inputs** or **Sources** and press **OK**.
+
+</details>
+
+<details>
+<summary><strong>Do I need internet access?</strong></summary>
+
+The remote works over your local network. Pairing details stay on your phone. Streaming apps may still need internet access and their own subscriptions.
+
+</details>
