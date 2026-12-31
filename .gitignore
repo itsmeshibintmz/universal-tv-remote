@@ -1,0 +1,12 @@
+*.mp4
+*.apk
+*.jks
+*.keystore
+*.p12
+*.properties.local
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+.DS_Store
