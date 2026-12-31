@@ -95,11 +95,11 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-internal fun Page(content: @Composable ColumnScope.() -> Unit) {
+internal fun Page(tight: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.widthIn(max = 480.dp).fillMaxWidth().verticalScroll(rememberScrollState())
-        .padding(horizontal = 24.dp, vertical = 16.dp),
+        .padding(horizontal = 24.dp, vertical = if (tight) 6.dp else 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+        verticalArrangement = Arrangement.spacedBy(if (tight) 5.dp else 12.dp), content = content)
 }
 
 @Composable

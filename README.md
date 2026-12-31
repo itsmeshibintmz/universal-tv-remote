@@ -17,6 +17,10 @@ Tap the sliders at the top to choose Compact, Classic or Full, change the theme 
 
 For quick access, add **TV Remote** to your Quick Settings or place its widget on the home screen. Both shortcuts open the remote.
 
+## Changing inputs
+
+Tap the button beside Power. Choose HDMI, Live TV or AV, or try opening the TV's input menu. If your TV ignores these commands, tap **Go to TV Home** and use the arrows to find **Inputs** or **Sources**.
+
 ## TV missing?
 
 Find the TV's IP address under **Settings → Network & Internet** and enter it on your phone. Avoid guest networks that block communication between devices. If you changed or reset the TV, tap **Forget** and pair again.
