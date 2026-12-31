@@ -19,7 +19,7 @@ For quick access, add **TV Remote** to your Quick Settings or place its widget o
 
 ## Changing inputs
 
-Tap the button beside Power. Choose HDMI, Live TV or AV, or try opening the TV's input menu. If your TV ignores these commands, tap **Go to TV Home** and use the arrows to find **Inputs** or **Sources**.
+Tap the button beside Power to request the TV’s own input menu. Use the arrows and OK to choose a source on the TV. Some TVs ignore this button. In that case, press Home, navigate to Inputs or Sources, and press OK.
 
 ## TV missing?
 

@@ -15,6 +15,12 @@ class ProtocolTest {
         assertArrayEquals(byteArrayOf(82,4,8,22,16,3), keyPress(22))
     }
 
+    @Test fun tvInputUsesTheStandardShortPress() {
+        val message = Fields(keyPress(android.view.KeyEvent.KEYCODE_TV_INPUT))
+        assertEquals(178, message[10].number(1))
+        assertEquals(3, message[10].number(2))
+    }
+
     @Test fun handshakeAndHeartbeat() {
         val remote = Remote()
         val cfg = Fields(packet { child(1) { writeInt32(1, 1023) } })

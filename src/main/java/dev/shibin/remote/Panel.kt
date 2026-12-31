@@ -44,12 +44,6 @@ private val apps = linkedMapOf(
 
 private val LocalKeySize = compositionLocalOf { 52.dp }
 
-private val sources = listOf(
-    "HDMI 1" to KEYCODE_TV_INPUT_HDMI_1, "HDMI 2" to KEYCODE_TV_INPUT_HDMI_2,
-    "HDMI 3" to KEYCODE_TV_INPUT_HDMI_3, "HDMI 4" to KEYCODE_TV_INPUT_HDMI_4,
-    "Live TV" to KEYCODE_TV, "AV" to KEYCODE_TV_INPUT_COMPOSITE_1
-)
-
 @Composable
 private fun PadKey(icon: ImageVector, label: String, modifier: Modifier = Modifier.size(LocalKeySize.current),
                    color: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -188,7 +182,7 @@ internal fun RemotePanel(model: TvModel, tv: Tv?, theme: String, change: (String
                 }
                 Strip {
                     PadKey(Icons.Rounded.PowerSettingsNew, "Power", color = palette.errorContainer) { model.key(KEYCODE_POWER) }
-                    PadKey(Icons.AutoMirrored.Rounded.Input, "Input") { sheet = "Inputs" }
+                    PadKey(Icons.AutoMirrored.Rounded.Input, "Input") { model.key(KEYCODE_TV_INPUT) }
                     PadKey(Icons.Rounded.Search, "Search") { model.key(KEYCODE_SEARCH) }
                     PadKey(Icons.Rounded.Settings, "TV settings") { model.key(KEYCODE_SETTINGS) }
                 }
@@ -244,23 +238,6 @@ internal fun RemotePanel(model: TvModel, tv: Tv?, theme: String, change: (String
             Page {
                 Text(sheet, style = MaterialTheme.typography.headlineSmall)
                 when (sheet) {
-                    "Inputs" -> {
-                        FilledTonalButton({ model.key(KEYCODE_TV_INPUT); sheet = "" }, Modifier.fillMaxWidth()) {
-                            Text("Try TV input menu")
-                        }
-                        for (pair in sources.chunked(2)) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                for ((label, key) in pair) {
-                                    Button({ model.key(key); sheet = "" }, Modifier.weight(1f)) { Text(label) }
-                                }
-                            }
-                        }
-                        Text("Some TVs ignore input buttons. Open Home and use the arrows to find Inputs or Sources.",
-                            style = MaterialTheme.typography.bodyMedium)
-                        OutlinedButton({ model.key(KEYCODE_HOME); sheet = "" }, Modifier.fillMaxWidth()) {
-                            Text("Go to TV Home")
-                        }
-                    }
                     "Personalise" -> {
                         Strip {
                             for (option in listOf("Compact", "Classic", "Full")) {
